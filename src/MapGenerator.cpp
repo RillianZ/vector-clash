@@ -1,4 +1,5 @@
 #include "MapGenerator.h"
+#include "Arena.h"
 #include <iostream>
 
 // Constructor
@@ -13,8 +14,8 @@ MapGenerator::~MapGenerator()
 // Draws all obstacles
 void MapGenerator::Draw(Color gridColor, bool isPulsating)
 {
-	int screenWidth_ = GetScreenWidth();
-	int screenHeight_ = GetScreenHeight();
+	int screenWidth_ = kArenaWidth;
+	int screenHeight_ = kArenaHeight;
 	// Draw the Dynamic Floor Grid
 	// Pulse alpha between 0.05 and 0.15 for a "breathing" effect
 	Color finalColor = gridColor;
