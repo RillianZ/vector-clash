@@ -6,7 +6,7 @@ A Tron style light bike arena for 1 to 4 players on one keyboard. Your bike leav
 
 I made it for my Programming 1 exam at INN (autumn 2025). C++ and raylib, my own vector class for all the movement math.
 
-**Play it in the browser:** [sundorigin.org/vector-clash.html](https://sundorigin.org/vector-clash.html) or on [itch.io](https://rillianz.itch.io)
+**Play it in the browser:** [sundorigin.org/vector-clash.html](https://sundorigin.org/vector-clash.html) or on [itch.io](https://sundoriginstudio.itch.io/vector-clash)
 
 | | |
 | --- | --- |
@@ -47,12 +47,15 @@ In the menu:
 
 ## Build it
 
-**Windows, Visual Studio:** open `VectorClash.sln` and press F5. raylib is in `lib/`. Music and sounds load from `resources/`, so run it from the project folder (the default in Visual Studio) or put `resources/` next to the exe.
+**Windows, Visual Studio:** open `VectorClash.sln` and press F5. raylib 5.5 is included (the library in `lib/`, the headers and licence in `include/`). Music and sounds load from `resources/`, so run it from the project folder (the default in Visual Studio) or put `resources/` next to the exe.
+
+The window shrinks to fit smaller screens. The arena is always 2560 x 1440.
 
 ## Code
 
 ```
 src/main.cpp           window and game loop
+src/Arena.h            arena size, used for drawing and collisions
 src/GameManager.*      states, menu, rounds, scoring, audio, saving
 src/mPlayer.*          player bikes and input
 src/Enemy.*            the AI bike

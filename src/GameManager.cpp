@@ -983,11 +983,12 @@ void GameManager::DrawMenu()
 	std::string mapName;
 	switch (selectedMapType_)
 	{
-	case MapType::Clean:mapName = "Map: CLEAN";	break;
-	case MapType::Fixed:mapName = "Map: FIXED";	break;
-	case MapType::Wave:	mapName = "Map: WAVE";	break;
-	case MapType::Donut:mapName = "Map: Donut";	break;
-	case MapType::Grid:	mapName = "Map: GRID";	break;
+	case MapType::Clean:mapName = "CLEAN";	break;
+	case MapType::Fixed:mapName = "FIXED";	break;
+	case MapType::Wave:	mapName = "WAVE";	break;
+	case MapType::Donut:mapName = "DONUT";	break;
+	case MapType::Grid:	mapName = "GRID";	break;
+	case MapType::Chaos:mapName = "CHAOS";	break;
 	default: mapName = "UNKNOWN"; break;
 	}
 
@@ -1138,7 +1139,7 @@ void GameManager::DrawFadeOverlay()
 		// Inverse the alpha: Starts at 1.0 (Opaque Black), ends at 0.0 (Transparent)
 		float overlayAlpha = 1.0f - MenuAlpha;
 
-		DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, overlayAlpha));
+		DrawRectangle(0, 0, screenWidth_, screenHeight_, Fade(BLACK, overlayAlpha));
 	}
 }
 
@@ -1372,12 +1373,12 @@ void GameManager::DrawIntro()
 	int authorSize = 60;
 
 	// Calculate Centered X Positions
-	int titleX = (GetScreenWidth() - MeasureText(title, titleSize)) / 2;
-	int authorX = (GetScreenWidth() - MeasureText(author, authorSize)) / 2;
+	int titleX = (screenWidth_ - MeasureText(title, titleSize)) / 2;
+	int authorX = (screenWidth_ - MeasureText(author, authorSize)) / 2;
 
 	// Draw Text
-	DrawText(title, titleX, GetScreenHeight() / 2 - 80, titleSize, fadeColor);
-	DrawText(author, authorX, GetScreenHeight() / 2 + 20, authorSize, fadeColorAuth);
+	DrawText(title, titleX, screenHeight_ / 2 - 80, titleSize, fadeColor);
+	DrawText(author, authorX, screenHeight_ / 2 + 20, authorSize, fadeColorAuth);
 }
 
 //SCORING SYSTEM
